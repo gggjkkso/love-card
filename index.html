@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사랑해 카드</title>
+  <style>
+    :root {
+      --bg-color: #f3e8ff;
+      --card-bg: #ffffff;
+      --primary: #a855f7;
+      --primary-hover: #9333ea;
+      --text: #333;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      font-family: 'Apple SD Gothic Neo', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 24px;
+      text-align: center;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .hidden { display: none !important; }
+
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-yes {
+      background-color: var(--bg-color);
+      color: #9333ea;
+    }
+
+    .btn-no {
+      background-color: #f3f4f6;
+      color: #6b7280;
+    }
+
+    /* 선물 상자 섹션 */
+    .gift-grid {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+    }
+
+    .gift-item {
+      font-size: 48px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gift-item:hover { transform: scale(1.15); }
+
+    /* 모달 팝업 */
+    .modal {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .modal-content {
+      width: 100%;
+      text-align: left;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 1단계: 질문 화면 -->
+    <div id="step-question">
+      <img src="https://placekitten.com/300/300" alt="고양이" class="profile-img">
+      <div class="question">자기야 , 나 사랑해? 🥺</div>
+      <div class="btn-group">
+        <button class="btn btn-yes" onclick="selectAnswer(true)">네!! 💖</button>
+        <button class="btn btn-no" onclick="selectAnswer(false)">아니요...</button>
+      </div>
+    </div>
+
+    <!-- 2단계: 축하 및 선물 선택 화면 -->
+    <div id="step-result" class="hidden">
+      <div class="question" style="color: #c084fc;">내가 그럴 줄 알았어!! 💕</div>
+      <img src="https://placekitten.com/300/300" alt="고양이" class="profile-img">
+      
+      <p style="color: #888; font-size: 14px;">선물을 탐색해서 열어보세요 ✨</p>
+      <div class="gift-grid">
+        <div class="gift-item" onclick="openModal('album')">🎁</div>
+        <div class="gift-item" onclick="openModal('music')">🎁</div>
+        <div class="gift-item" onclick="openModal('letter')">🎁</div>
+      </div>
+    </div>
+
+    <!-- 모달: 추억 앨범 / 노래 / 편지 -->
+    <div id="modal" class="modal hidden">
+      <div id="modal-body" class="modal-content"></div>
+      <button class="close-btn" onclick="closeModal()">돌아가기</button>
+    </div>
+  </div>
+
+  <script>
+    function selectAnswer(isYes) {
+      if (isYes) {
+        document.getElementById('step-question').classList.add('hidden');
+        document.getElementById('step-result').classList.remove('hidden');
+      } else {
+        alert('다시 생각해보세요! 🥺');
+      }
+    }
+
+    function openModal(type) {
+      const modal = document.getElementById('modal');
+      const modalBody = document.getElementById('modal-body');
+      
+      let content = '';
+      if (type === 'album') {
+        content = `
+          <h3 style="text-align:center;">우리의 추억 📸</h3>
+          <p>여기에 커플 사진이나 일러스트를 배치할 수 있어요.</p>
+        `;
+      } else if (type === 'music') {
+        content = `
+          <h3 style="text-align:center;">당신이 내게 떠올리게 하는 노래들 🎵</h3>
+          <p>Ed Sheeran - Thinking Out Loud</p>
+        `;
+      } else if (type === 'letter') {
+        content = `
+          <h3 style="text-align:center;">당신에게 보내는 편지 💌</h3>
+          <p>어떻게 말해야 할지 항상 잘 모르겠어요. 하지만 언제나 당신을 사랑합니다.</p>
+        `;
+      }
+
+      modalBody.innerHTML = content;
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
